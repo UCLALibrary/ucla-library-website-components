@@ -35,6 +35,28 @@ Default.parameters = {
   chromatic: { disableSnapshot: false },
 }
 
+export function FTVA() {
+  return {
+    components: { MobileDrawer },
+    provide() {
+      return {
+        theme: computed(() => 'ftva'),
+      }
+    },
+    template: `<mobile-drawer>
+    <template v-slot:buttonLabel>BUTTON</template>
+    <template v-slot:dropdownItems>
+        <div class="dropdown-modal-item">
+            <span>some item</span>
+        </div>
+        <div class="dropdown-modal-item">
+            <span>some item 2</span>
+        </div>
+    </template>
+    </mobile-drawer>`,
+  }
+}
+
 export function AccessibilityTest() {
   return Default()
 }
@@ -58,26 +80,4 @@ AccessibilityTest.play = async ({ canvasElement }) => {
 
   if (button.getAttribute('aria-expanded') !== 'false')
     throw new Error('Expected drawer to be collapsed after clicking again')
-}
-
-export function FTVA() {
-  return {
-    components: { MobileDrawer },
-    provide() {
-      return {
-        theme: computed(() => 'ftva'),
-      }
-    },
-    template: `<mobile-drawer>
-    <template v-slot:buttonLabel>BUTTON</template>
-    <template v-slot:dropdownItems>
-        <div class="dropdown-modal-item">
-            <span>some item</span>
-        </div>
-        <div class="dropdown-modal-item">
-            <span>some item 2</span>
-        </div>
-    </template>
-    </mobile-drawer>`,
-  }
 }
