@@ -35,7 +35,11 @@ Default.parameters = {
   chromatic: { disableSnapshot: false },
 }
 
-Default.play = async ({ canvasElement }) => {
+export function AccessibilityTest() {
+  return Default()
+}
+
+AccessibilityTest.play = async ({ canvasElement }) => {
   const canvas = within(canvasElement)
   const button = canvas.getByRole('button', { name: 'BUTTON', exact: true })
 
@@ -77,5 +81,3 @@ export function FTVA() {
     </mobile-drawer>`,
   }
 }
-
-FTVA.play = Default.play

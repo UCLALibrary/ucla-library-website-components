@@ -52,7 +52,6 @@ onMounted(() => {
         class="dropdown-overlay"
         :class="isDropdownExpandedClass"
       />
-      <!-- aria-label="Toggle Menu" -->
       <button
         class="mobile-button"
         :aria-expanded="isDropdownExpanded"
