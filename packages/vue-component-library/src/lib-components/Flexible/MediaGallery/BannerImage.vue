@@ -52,10 +52,12 @@ const emit = defineEmits(['toggleThumbnails'])
 const theme = useTheme()
 
 const galleryLabel = computed(() => {
+  const currentTheme = theme?.value || 'default'
+
   if (props.nItems <= 1)
     return 'Toggle gallery'
 
-  if (theme.value === 'ftva')
+  if (currentTheme === 'ftva')
     return props.expanded ? 'Collapse Gallery' : `View all ${props.nItems} images`
 
   return `${props.nItems} images`
