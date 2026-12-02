@@ -86,7 +86,7 @@ const classes = computed(() => {
       role="button"
       @click="emit('toggleThumbnails')"
       @keydown.enter="emit('toggleThumbnails')"
-      @keydown.space="emit('toggleThumbnails')"
+      @keydown.space.prevent="emit('toggleThumbnails')"
     >
       <div v-if="nItems > 1 && !expanded">
         <div class="gradient" />
