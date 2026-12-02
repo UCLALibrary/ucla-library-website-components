@@ -1,5 +1,6 @@
 @use "ucla-library-design-tokens/scss/app.scss" as *; // provides $primary-blue-03
 @use "ucla-library-design-tokens/scss/_tokens-ftva.scss" as ftvatokens;
+
 .button-dropdown {
     position: relative;
     z-index: 100;
@@ -35,7 +36,7 @@
             text-decoration-thickness: 3px;
             text-underline-offset: 6px;
             -webkit-text-decoration-color: ftvatokens.$grey-blue;
-                    text-decoration-color: ftvatokens.$grey-blue;
+            text-decoration-color: ftvatokens.$grey-blue;
         }
 
         :deep(.icon-with-link.not-smart-link) {
@@ -51,10 +52,11 @@
     }
 
     @media #{$has-hover} {
+
         :deep(.icon-with-link) .link:hover,
         :deep(.icon-with-link.not-smart-link):hover .text {
             -webkit-text-decoration-color: ftvatokens.$bright-blue;
-                    text-decoration-color: ftvatokens.$bright-blue;
+            text-decoration-color: ftvatokens.$bright-blue;
         }
 
         :deep(.icon-with-link) {
@@ -65,6 +67,7 @@
         }
 
         :deep(.icon-with-link.not-smart-link):hover {
+
             .text,
             .icon {
                 cursor: pointer;
@@ -85,7 +88,19 @@
             top: 2px;
         }
 
-        .button-text,
+        // Visually hide button text while preserving its accessible name
+        .button-text {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .toggle-triangle-icon {
             display: none;
         }
@@ -93,6 +108,7 @@
         :deep(.icon-with-link.is-link-copied) {
             width: 85%;
             background-color: ftvatokens.$page-blue;
+
             .text {
                 top: 3px;
             }
