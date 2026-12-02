@@ -57,13 +57,43 @@ export function FTVA() {
   }
 }
 
-export function AccessibilityTest() {
-  return Default()
+export function AccessibilityTest(args) {
+  return {
+    components: { MobileDrawer },
+    setup() {
+      return { args }
+    },
+    template: `<mobile-drawer>
+    <template v-slot:buttonLabel>{{ args.buttonLabel }}</template>
+    <template v-slot:dropdownItems>
+        <div class="dropdown-modal-item">
+            <span>some item</span>
+        </div>
+        <div class="dropdown-modal-item">
+            <span>some item 2</span>
+        </div>
+    </template>
+    </mobile-drawer>`,
+  }
 }
 
-AccessibilityTest.play = async ({ canvasElement }) => {
+AccessibilityTest.args = {
+  buttonLabel: 'Share',
+}
+
+AccessibilityTest.argTypes = {
+  buttonLabel: {
+    control: 'text',
+    description: 'The visible label and accessible name of the drawer button',
+  },
+}
+
+AccessibilityTest.play = async ({ canvasElement, args }) => {
   const canvas = within(canvasElement)
-  const button = canvas.getByRole('button', { name: 'BUTTON', exact: true })
+  const button = canvas.getByRole('button', {
+    name: args.buttonLabel,
+    exact: true,
+  })
 
   // Verify initial collapsed state
   if (button.getAttribute('aria-expanded') !== 'false')
