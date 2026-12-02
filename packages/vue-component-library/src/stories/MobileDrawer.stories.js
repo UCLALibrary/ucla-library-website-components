@@ -1,6 +1,6 @@
 import { computed } from 'vue'
-import MobileDrawer from '@/lib-components/MobileDrawer.vue'
 import { userEvent, within } from '@storybook/testing-library'
+import MobileDrawer from '@/lib-components/MobileDrawer.vue'
 
 /**
  * A component to wrap dropdown fields in a drawer that can be toggled open and closed on mobile with a button.
