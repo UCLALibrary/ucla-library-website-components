@@ -1,4 +1,5 @@
 import { computed } from 'vue'
+import { userEvent, within } from '@storybook/testing-library'
 import * as API from './mock/Media'
 import * as FTVAGallery from './mock/FTVAMedia'
 import FlexibleMediaGallery from '@/lib-components/Flexible/MediaGallery'
@@ -87,4 +88,44 @@ export function FTVAHalfWidth() {
     components: { FlexibleMediaGallery },
     template: '<flexible-media-gallery :block="block"/>',
   }
+}
+
+export function AccessibilityTest() {
+  return FTVA()
+}
+
+AccessibilityTest.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement)
+
+  // Verify initial accessible name and collapsed state
+  const button = canvas.getByRole('button', {
+    name: /^View all \d+ images$/,
+  })
+
+  const initialLabel = button.getAttribute('aria-label')
+
+  if (button.getAttribute('aria-expanded') !== 'false')
+    throw new Error('Expected gallery to be collapsed initially')
+
+  // Expand the gallery
+  await userEvent.click(button)
+
+  const expandedButton = await canvas.findByRole('button', {
+    name: 'Collapse Gallery',
+    exact: true,
+  })
+
+  if (expandedButton.getAttribute('aria-expanded') !== 'true')
+    throw new Error('Expected gallery to be expanded after clicking')
+
+  // Collapse the gallery
+  await userEvent.click(expandedButton)
+
+  const collapsedButton = await canvas.findByRole('button', {
+    name: initialLabel,
+    exact: true,
+  })
+
+  if (collapsedButton.getAttribute('aria-expanded') !== 'false')
+    throw new Error('Expected gallery to be collapsed after clicking again')
 }

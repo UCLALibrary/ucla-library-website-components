@@ -54,7 +54,7 @@ onMounted(() => {
       />
       <button
         class="mobile-button"
-        aria-label="Toggle Menu"
+        :aria-expanded="isDropdownExpanded"
         :class="isDropdownExpandedClass"
         @click="handleDropdownExpansion"
       >
